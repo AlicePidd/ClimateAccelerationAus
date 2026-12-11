@@ -69,6 +69,76 @@
     accel_hvals <- map(accel_hstack, function(r) values(r, na.rm = TRUE)) %>% 
       unlist() 
     
+    
+    # # Investigating density of the data in general ---------
+    # vel_hvals <- map(vel_hstack, function(r) values(r, na.rm = TRUE)) %>%
+    #   unlist() %>%
+    #   as_tibble()
+    # accel_hvals <- map(accel_hstack, function(r) values(r, na.rm = TRUE)) %>%
+    #   unlist() %>%
+    #   as_tibble()
+    # 
+    # all_vel <- map(vel_stack, function(r) values(r, na.rm = TRUE)) %>%
+    #   unlist() %>%
+    #   as_tibble()
+    # all_accel <- map(accel_stack, function(r) values(r, na.rm = TRUE)) %>%
+    #   unlist() %>%
+    #   as_tibble()
+    # 
+    # 
+    # d1 <- ggplot() +
+    #   geom_density(data = all_vel,
+    #                aes(x = value),
+    #                alpha = 0.1, colour = "blue", linewidth = 0.6) +
+    #   geom_density(data = vel_hvals,
+    #                aes(x = value),
+    #                alpha = 0.1, colour = "orange", linewidth = 0.6) +
+    #   geom_vline(data = all_vel,
+    #              aes(xintercept = median(value, na.rm = TRUE)),
+    #              colour = "blue", alpha = 0.3) +
+    #   geom_vline(data = all_vel,
+    #              aes(xintercept = quantile(value, 0.025)),
+    #              colour = "black", linetype = "dashed", alpha = 0.3, linewidth = 0.4) +
+    #   geom_vline(data = all_vel,
+    #              aes(xintercept = quantile(value, 0.975)),
+    #              colour = "black", linetype = "dashed", alpha = 0.3, linewidth = 0.4) +
+    #   coord_cartesian(xlim = c(-200, 200)) +
+    #   labs(x = "velocity (km decade ^-1)", title = "projected (blue), recent term (orange)") +
+    #   theme_bw(base_size = 14)
+    # 
+    # d2 <- ggplot() +
+    #   geom_density(data = all_accel,
+    #                aes(x = value),
+    #                alpha = 0.1, colour = "red", linewidth = 0.6) +
+    #   geom_density(data = accel_hvals,
+    #                aes(x = value),
+    #                alpha = 0.1, colour = "orange", linewidth = 0.6) +
+    #   geom_vline(data = all_accel,
+    #              aes(xintercept = median(value, na.rm = TRUE)),
+    #              colour = "red", alpha = 0.3) +
+    #   geom_vline(data = all_accel,
+    #              aes(xintercept = quantile(value, 0.025)),
+    #              colour = "black", linetype = "dashed", alpha = 0.3, linewidth = 0.4) +
+    #   geom_vline(data = all_accel,
+    #              aes(xintercept = quantile(value, 0.975)),
+    #              colour = "black", linetype = "dashed", alpha = 0.3, linewidth = 0.4) +
+    #   coord_cartesian(xlim = c(-50, 50)) +
+    #   labs(x = "acceleration (km decade ^-2)", title = "projected (red), recent term (orange)") +
+    #   theme_bw(base_size = 14)
+    # 
+    #   d1+d2
+    
+    # 
+    # ## Tertile threshold method -------------
+    #   vel_breaks <- quantile(vel_vals, c(1/3, 2/3))  # two cut points
+    #   vel_breaks
+    #     #  33.33333%  66.66667% 
+    #     #   32.46794   74.39638 
+    #   accel_breaks <- quantile(accel_vals, c(1/3, 2/3))
+    #   accel_breaks
+    #     #  33.33333%   66.66667% 
+    #     # -0.9520193   0.3517837 
+    
       
   ## Breaking the data -------------
     ### For velocity: 
@@ -77,15 +147,18 @@
       # 3 = vel ≥ quantile(., 0.25) i.e., everything else
       # vel_breaks <- quantile(vel_vals, 0.25) # 24.75361 (25th percentile of ALL values)
       # vel_breaks <- quantile(vel_vals[vel_vals >= 0], 0.25) # 27.7718 (25th percentile of non-negative values only)
+    
       vel_breaks <- quantile(vel_vals[vel_vals >= 0], 0.30) # 32.16665 (30th percentile of non-negative values only)
       vel_breaks 
       vel_hbreaks <- quantile(vel_hvals[vel_hvals >= 0], 0.30) # 35.79337 (30th percentile of non-negative historical values only)
       vel_hbreaks 
-
+      
+    
+    
     ### For accel: Middle-ish 30% method (for accel only) -------------
       # (abs val gives the abs max, then just make it negative for symmetrical breaks)
       accel_breaks <- quantile(abs(accel_hvals), 0.15) 
-      accel_breaks # 0.3965666
+      accel_breaks # 3.965666
       
 
   
@@ -119,6 +192,9 @@
   
       
   ## Function to do it -------------
+    # bivar_classify_global <- function(r_vel, r_acc) {   # OLD FUNCTION, DON'T USE
+    #   get_vel_brks(r_vel, vel_breaks) * 10 + get_accel_brks(r_acc, accel_breaks) # * 10 means than the coding will end up a 2 digits number for easier categorising (11, 12, 13, 21, 22, 23, 31, 32, 33)
+    # }
 
     bivar_classify_global <- function(r_vel, r_acc) { # NEW CLASSIFICATION WHERE NEGATIVE-ACCELERATION = GOOD, NEGATIVE-DECELERATION
       # vel_class <- get_vel_brks(r_vel, vel_breaks)
@@ -154,7 +230,7 @@
   
   
 # Plot -------------------------------------------------------------------------
-  ssp <- ssp_list[2]
+  
   plot_bivariate <- function(ssp, pal_name) {
  
     # Order panels by term_order

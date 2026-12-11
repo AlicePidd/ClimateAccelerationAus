@@ -3,22 +3,6 @@
     # 6 March 2026
 
 
-
-# Questions:
-  # Acceleration at each 1° of latitude - median of each band, per SSP (no time aspect)
-  # Acceleration within MPAs vs. outside MPAs - yearly median timeseries
-  # Acceleration per SSP, 
-
-
-
-# Ideas: 
-  # Plotting acceleration spatially as normal, but only show 245 mid term, with rest in sups
-  # Acceleration divergence from previous term? Like an anomaly
-  # Latitudinal acceleration per SSP - median of all ESMs as the main line, ribbons as min-max across ESMs, lines per SSP, plot per term?
-  # 
-
-
-
 # Helpers ----------------------------------------------------------------------
 
   source("Helpers.R")
@@ -84,12 +68,12 @@
       q25q75
         # No Historical
           #          25%       75% 
-          #   -1.4510885  0.7507432
+          #   -14.510885  7.507432
         # With Historical
           #         25%       75% 
-          #   -1.4625752  0.7817445 
+          #   -14.625752  7.817445 
       
-      future_lims <- round(max(abs(q25q75)), digits = 1)  # ~1.46 so would go with ± 1.5 around 0
+      future_lims <- round(max(abs(q25q75)), digits = 1)  # ~14.51 so would go with ± 14.5 around 0
       future_lims
       
   
@@ -99,12 +83,12 @@
       q5q95
         # No Historical
           #          5%       95% 
-          #   -5.488570  3.071301 
+          #   -54.88570  30.71301 
         # With historical
           #          5%       95% 
-          #   -5.422862  3.360769 
+          #   -54.22862  33.60769 
     
-      future_lims <- round(max(abs(q5q95)), digits = 1)  # 5.4, so will go with ± 5.5 around 0
+      future_lims <- round(max(abs(q5q95)))  # 54.88, so will go with ± 55 around 0
       future_lims
       
   
@@ -159,7 +143,7 @@
       
   ## Heat div palette -----------------
     walk(ssp_list, ~ plot_accel_future(.x, future_files, 
-                                    lims = 5.5, lim_method = "Q5-Q95",
+                                    lims = future_lims, lim_method = "Q5-Q95",
                                     pal = pal_div_heat, pal_name = "div_heat"))
 
 
@@ -176,20 +160,20 @@
       q25q75_hist <- quantile(hist_file$median_accel, c(0.25, 0.75), na.rm = TRUE)
       q25q75_hist
       #         25%       75% 
-      #   -1.701465  1.714993 
+      #   -17.01465  17.14993 
       
-      hist_lims <- round(max(abs(q25q75_hist)), digits = 1)  # ~1.71 so will go with ± 2 around 0
-      hist_lims
+      hist_IQR_lims <- round(max(abs(q25q75_hist)))  # ~17.14 so will go with ± 17 around 0
+      hist_IQR_lims
     
     
     ### 5th-9th percentile lims -------
       q5q95_hist <- quantile(hist_file$median_accel, c(0.05, 0.95), na.rm = TRUE)
       q5q95_hist
       #          5%       95% 
-      #   -4.659361  9.744097 
+      #   -46.59361  97.44097 
       
-      hist_lims <- round(max(abs(q5q95_hist)), digits = 1)  # 9.74, so will go with ± 10 around 0
-      hist_lims
+      hist_pctle_lims <- round(max(abs(q5q95_hist)), digits = 1)  # 97.4,4 so will go with ± 97.4 around 0
+      hist_pctle_lims
       
       
       
@@ -231,12 +215,12 @@
   
   # Do it
   plot_accel_hist(hist_files, 
-                  lims = 10, lim_method = "Q5-Q95", 
+                  lims = hist_pctle_lims, lim_method = "Q5-Q95", 
                   pal = pal_div_heat, pal_name = "div_heat")
   plot_accel_hist(hist_files, 
-                  lims = 1.7, lim_method = "IQR", 
+                  lims = hist_IQR_lims, lim_method = "IQR", 
                   pal = pal_div_heat, pal_name = "div_heat")
   plot_accel_hist(hist_files, 
-                  lims = 25, lim_method = "arbitrary", 
+                  lims = 250, lim_method = "arbitrary", 
                   pal = pal_div_heat, pal_name = "div_heat")
   

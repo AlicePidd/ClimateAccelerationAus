@@ -34,7 +34,7 @@
   ## Do it for projected data -----------
   
     files <- dir(accel_fol, full.names = TRUE, pattern = ".RDS") %>% 
-      str_subset("historical", negate = TRUE)
+      str_subset("historical", negate = TRUE) # Should be 16
 
     get_accel_dfs <- function(f) {
       ssp <- basename(f) %>% 

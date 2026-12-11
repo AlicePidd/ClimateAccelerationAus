@@ -4,8 +4,16 @@
 		# April 2021 modified for March 2026
 
 
-source("Helpers.R") # Alice's helpers
+# Packages ---------------------------------------------------------------------
 
+	library(RCurl)
+	library(xml2)
+	library(rvest)
+	library(tidyverse)
+	library(furrr)
+  library(terra)
+  library(parallel)
+  library(beepr)
 
 
 # Set destination folder -------------------------------------------------------

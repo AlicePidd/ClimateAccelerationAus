@@ -54,7 +54,7 @@
   
   # Factor terms in both datasets
   term_levels <- term_list
-  term_labels  <- c("Recent-term", "Near-term", "Mid-term", "Intermediate-term", "Long-term")
+  term_labels <- c("Recent-term", "Near-term", "Mid-term", "Intermediate-term", "Long-term")
   
   raw_dat <- raw_dat %>%
     mutate(term = factor(term, levels = term_levels, labels = term_labels))
@@ -71,7 +71,7 @@
       max = max(med_lat_accel, na.rm = TRUE),
       .groups = "drop")
 
-  range(all_med$med) # [1] -12.140479   7.964705
+  range(all_med$med) # [1] -121.40479   79.64705
   
   esm_range <- raw_dat %>%
     filter(ssp != "historical") %>% 

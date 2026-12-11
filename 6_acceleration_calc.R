@@ -26,6 +26,7 @@
 
   fn_fol <- make_folder(source_disk, "_terra_vocc", "") # From VoCC package
   vocc_dec_fol <- make_folder(source_disk, "2_velocity_rolling", "decadal")
+  vocc_term_dec_fol <- make_folder(source_disk, "2_velocity_rolling_terms", "decadal")
   
   accel_dec_fol <- make_folder(source_disk, "4_acceleration_aus", "decadal") # Aus files
   accel_term_dec_fol <- make_folder(source_disk, "4_acceleration_aus_terms", "decadal") # Aus files
@@ -59,7 +60,7 @@
   get_fastness <- function(ssp) {
     
     files <- dir(vocc_dec_fol, full.names = TRUE, pattern = ssp)
-    oisst_files <- dir(vocc_dec_fol, full.names = TRUE, pattern = "OISST")
+    oisst_files <- dir(vocc_term_dec_fol, full.names = TRUE, pattern = "OISST")
     
       do_ssps <- function(f, term, rate) { 
         
@@ -90,7 +91,7 @@
         crs(rr) <- "EPSG:4326"
 
         # Calculate the slope i.e., acceleration of velocity, for each ssp, term, and esm
-        slope <- tempTrend(rr, 3)[[1]]
+        slope <- tempTrend(rr, 3)[[1]] * 10 #**MUY IMPORTANTE: To get to km decade-2, instead of km decade-1 yr-1!!!!**
 
         names(slope) <- paste0("slope_", rate, "-velocity_", ssp, "_", esm, "_", term)
         return(slope)

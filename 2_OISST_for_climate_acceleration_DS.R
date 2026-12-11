@@ -3,8 +3,10 @@
     # 5 March 2026
 
 
-source("Helpers.R") # Alice's helpers
+# Packages ---------------------------------------------------------------------
 
+  library(tidyverse)
+  library(terra)
 
 
 # Standardise files ------------------------------------------------------------

@@ -32,8 +32,8 @@
   
 # Find data range --------------------------------------------------------------
   
-  range(plot_df$value) # -408.2199 3565.2945
-  range(hist_df$value) # -401.0729 1937.1861
+  range(plot_df$value) # -2039.491 3565.294
+  range(hist_df$value) # -4010.729 4900.310
   
   
   
@@ -47,7 +47,7 @@
     # # A tibble: 2 × 3
     #     var             q5   q95
     #     <chr>        <dbl> <dbl>
-    #   1 acceleration    -5     3
+    #   1 acceleration    -54   30
     #   2 velocity         1   298
   
   q_hist <- hist_df %>%
@@ -58,7 +58,7 @@
     # # A tibble: 2 × 3
     #     var             q5   q95
     #     <chr>        <dbl> <dbl>
-    #   1 acceleration    -5    10
+    #   1 acceleration    -47   97
     #   2 velocity         9   216
 
     
